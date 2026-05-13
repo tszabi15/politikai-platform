@@ -1,0 +1,213 @@
+{
+  "common": {
+    "filters": "Filters",
+    "sort": "Sort",
+    "dislike": "Dislike",
+    "followers_count": "Followers count"
+  },
+  "comments": {
+    "title": "Comments",
+    "placeholder": "Share your thoughts...",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "none": "No comments yet. Be the first to share!",
+    "login_to_post": "Login required to post a comment.",
+    "reply": "Reply",
+    "write_reply": "Write a reply...",
+    "like": "Like",
+    "dislike": "Dislike",
+    "delete": "Delete",
+    "delete_confirm": "Are you sure you want to delete this comment?",
+    "delete_success": "Comment deleted."
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "username": "Username",
+      "password": "Password",
+      "submit": "Sign In",
+      "forgot_password": "Forgot password?",
+      "or_social": "Or continue with",
+      "no_account": "Don't have an account?",
+      "register_now": "Register now",
+      "branding": {
+        "tagline": "Live Transparency Hub",
+        "headline": "The future is <span class=\"text-blue-500\">transparent</span>.<br>The present is <span class=\"text-hungary-green\">shared</span>.",
+        "subline": "Track your politicians, hold them accountable for their promises, and be part of the largest political community.",
+        "stat_transparency": "Transparency",
+        "stat_monitoring": "Live Monitoring"
+      }
+    },
+    "register": {
+      "title": "Register",
+      "submit": "Create Account",
+      "email": "Email Address",
+      "has_account": "Already have an account?",
+      "login_here": "Login here",
+      "password_hint": "Minimum 8 characters, include numbers and symbols.",
+      "first_name": "First Name",
+      "last_name": "Last Name",
+      "security": "Security",
+      "branding": {
+        "tagline": "Community Oriented",
+        "headline": "Be the<br><span class=\"text-hungary-red\">Voice of Change</span>.",
+        "benefit1_title": "Have your say",
+        "benefit1_desc": "Evaluate the promises and work of your representatives.",
+        "benefit2_title": "Community Moderation",
+        "benefit2_desc": "Help maintain the platform's integrity and credibility.",
+        "benefit3_title": "Get notified first",
+        "benefit3_desc": "Receive instant updates on your followed politicians' most important steps."
+      }
+    }
+  },
+  "parties": {
+    "title": "Political Parties",
+    "founded": "Founded",
+    "members": "Members",
+    "view_details": "View Details",
+    "list": {
+      "title": "Parties",
+      "view_details": "Details",
+      "members": "Members",
+      "founded_prefix": "Founded"
+    }
+  },
+  "politicians": {
+    "list": {
+      "title": "Politicians",
+      "independent": "Independent"
+    }
+  },
+  "social": {
+    "followers": "Followers",
+    "score": "Score"
+  },
+  "navbar": {
+    "politicians": "Politicians",
+    "parties": "Parties",
+    "login": "Login",
+    "register": "Register",
+    "leaderboard": "Leaderboards",
+    "news": "News",
+    "posts": "Posts",
+    "simulations": "Simulations",
+    "moderator": "Moderation",
+    "admin": "Administration",
+    "office": "My Office",
+    "logout": "Logout",
+    "search_placeholder": "Search...",
+    "manage_profile": "Manage Profile"
+  },
+  "promises": {
+    "status": {
+      "pending": "Pending",
+      "completed": "Completed",
+      "failed": "Failed",
+      "active": "Active",
+      "kept": "Kept",
+      "broken": "Broken",
+      "partial": "Partially Kept"
+    }
+  },
+  "news": {
+    "list": {
+      "title": "News",
+      "subtitle": "Authentic information on the most important events of Hungarian public life.",
+      "readMore": "Read more",
+      "empty": "There are no news articles on the platform yet."
+    },
+    "detail": {
+      "back": "Back to news",
+      "comments": "Comments"
+    }
+  },
+  "posts": {
+    "title": "Community Posts",
+    "subtitle": "Share your thoughts and interact with others.",
+    "new": "New Post",
+    "new_title": "Share a new post",
+    "share": "Share",
+    "empty": "There are no community posts yet.",
+    "comments": "Comments",
+    "delete": "Delete Post",
+    "delete_confirm": "Are you sure you want to delete this post?",
+    "delete_success": "Post deleted."
+  },
+  "opinions": {
+    "title": "Community Posts",
+    "subtitle": "Share your thoughts and interact with others.",
+    "new": "New Post",
+    "new_title": "Share a new post",
+    "share": "Share",
+    "empty": "There are no community posts yet.",
+    "comments": "Comments",
+    "delete": "Delete Post",
+    "delete_confirm": "Are you sure you want to delete this post?",
+    "delete_success": "Post deleted."
+  },
+  "moderator": {
+    "dashboard": {
+      "title": "Moderator Dashboard",
+      "subtitle": "Handle administrative actions, moderation, and system activities.",
+      "votes": "Active Moderator Votes",
+      "no_votes": "No active removal votes in progress.",
+      "insufficient_participation": "Insufficient participation to resolve the vote.",
+      "roles": "User Roles",
+      "audit": "Audit Log",
+      "link_politician": "Link Politician",
+      "search_users": "Search users...",
+      "link_success": "Successfully linked."
+    },
+    "list": {
+      "title": "Platform Moderators",
+      "description": "A list of moderators delegated and supervised by the community. Moderators are responsible for maintaining clean dialogue.",
+      "initiate_removal": "Initiate Removal",
+      "voted_already": "You have already initiated a vote this month.",
+      "success": "The vote has been successfully initiated."
+    }
+  },
+  "settings": {
+    "title": "Account Settings",
+    "subtitle": "Manage your profile and preferences",
+    "profile_section": "Profile Information",
+    "first_name": "First Name",
+    "last_name": "Last Name",
+    "preferences_section": "Preferences",
+    "language_label": "Language Preference",
+    "password_section": "Change Password",
+    "old_password": "Old Password",
+    "new_password": "New Password",
+    "confirm_password": "Confirm New Password",
+    "change_password_button": "Update Password",
+    "password_success": "Password updated successfully.",
+    "password_mismatch": "Passwords do not match.",
+    "delete_account": "Delete Account",
+    "save": "Save Changes",
+    "save_success": "Settings saved successfully.",
+    "delete_confirm": "Are you sure you want to delete your account? This action is irreversible.",
+    "email": {
+      "title": "Email Notifications",
+      "newsletter": "Newsletter subscription",
+      "promise_updates": "Promise updates",
+      "moderation_alerts": "Moderation alerts",
+      "save_button": "Save",
+      "success": "Notification preferences saved"
+    }
+  },
+  "admin": {
+    "politicians": {
+      "title": "Manage Politicians",
+      "add": "Add New Politician",
+      "edit": "Edit Politician",
+      "delete": "Delete Politician",
+      "save": "Save",
+      "cancel": "Cancel"
+    },
+    "content": {
+      "title": "Content Management",
+      "news": "Manage News",
+      "posts": "Manage Posts",
+      "delete_confirm": "Are you sure you want to delete this content?"
+    }
+  }
+}

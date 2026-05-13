@@ -1,0 +1,93 @@
+@import 'primeng/resources/themes/lara-light-blue/theme.css';
+@import 'primeng/resources/primeng.min.css';
+@import 'primeicons/primeicons.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply antialiased text-slate-800 bg-surface-50 dark:bg-surface-950 dark:text-slate-200 transition-colors duration-300;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-display tracking-tight font-bold;
+    }
+}
+
+@layer components {
+    .glass {
+        @apply bg-white/70 dark:bg-surface-900/70 backdrop-blur-md border border-white/20 dark:border-slate-800/50;
+    }
+
+    .glass-dark {
+        @apply bg-surface-900/80 backdrop-blur-lg border border-slate-700/30;
+    }
+
+    .card-premium {
+        @apply bg-white dark:bg-surface-900 rounded-2xl shadow-sm border border-slate-100 dark:border-slate-800/60 transition-all duration-300;
+    }
+
+    .card-premium:hover {
+        @apply shadow-xl shadow-blue-500/5 -translate-y-1 border-blue-100 dark:border-blue-900/30;
+    }
+
+    .btn-premium {
+        @apply px-5 py-2.5 rounded-xl font-semibold transition-all duration-300 active:scale-95 flex items-center justify-center gap-2;
+    }
+
+    .btn-primary {
+        @apply btn-premium bg-blue-600 text-white hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/25;
+    }
+
+    .btn-secondary {
+        @apply btn-premium bg-white dark:bg-surface-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-surface-700;
+    }
+
+    @keyframes fade-in {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes shake {
+
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+
+        25% {
+            transform: translateX(-5px);
+        }
+
+        75% {
+            transform: translateX(5px);
+        }
+    }
+
+    .animate-fade-in {
+        animation: fade-in 0.8s ease-out forwards;
+    }
+
+    .animate-shake {
+        animation: shake 0.5s ease-in-out;
+    }
+}

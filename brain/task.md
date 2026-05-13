@@ -1,0 +1,33 @@
+# Politikai Platform Implementation Task List
+
+- [ ] **Research & Planning**
+    - [x] Research existing backend models for comments and reactions
+    - [x] Research existing frontend components and services
+    - [ ] Create detailed implementation plan
+- [x] **Backend Enhancements**
+    - [x] Update `Comment` models to support `POLITICIAN` and `PARTY` targets
+    - [x] Update Pydantic schemas for comments
+    - [x] Implement Comment Reactions (Like/Dislike)
+    - [x] Implement Nested Comments (Replies)
+- [x] **Frontend - Static Pages**
+    - [x] Create About Us (Rólunk) page
+    - [x] Create Privacy Policy (Adatvédelem) page
+    - [x] Create Contact (Kapcsolat) page
+- [x] **Frontend - Party Details**
+    - [x] Create `PartyDetailsComponent`
+    - [x] Add route for `/parties/:slug`
+    - [x] Integrate `CommentSectionComponent`
+- [x] **Frontend - Comment System**
+    - [x] Create reusable `CommentSectionComponent`
+    - [x] Integrate comments into News Details
+    - [x] Integrate comments into Politician Details
+    - [x] Integrate comments into Party Details
+    - [x] Implement Like/Reply functionality for comments
+- [x] **Frontend - UX Polish**
+    - [x] Implement sorting (Popularity, alphabetical) in list views
+    - [x] Implement filtering (Search, Party) in Politician list
+- [x] **Verification**
+    - [x] Verify all new pages are reachable
+    - [x] Test comment posting and reactions
+    - [x] Test comment threading
+    - [x] Verify sort/filter on list pages

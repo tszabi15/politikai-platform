@@ -1,0 +1,213 @@
+{
+  "common": {
+    "filters": "Szűrés",
+    "sort": "Rendezés",
+    "dislike": "Ellenszenv",
+    "followers_count": "Követők száma"
+  },
+  "comments": {
+    "title": "Hozzászólások",
+    "placeholder": "Mondja el véleményét...",
+    "submit": "Elküldés",
+    "cancel": "Mégse",
+    "none": "Még nincs hozzászólás. Legyen Ön az első!",
+    "login_to_post": "A hozzászóláshoz bejelentkezés szükséges.",
+    "reply": "Válasz",
+    "write_reply": "Írjon választ...",
+    "like": "Tetszik",
+    "dislike": "Nem tetszik",
+    "delete": "Törlés",
+    "delete_confirm": "Biztosan törölni szeretné ezt a hozzászólást?",
+    "delete_success": "Hozzászólás törölve."
+  },
+  "auth": {
+    "login": {
+      "title": "Bejelentkezés",
+      "username": "Felhasználónév",
+      "password": "Jelszó",
+      "submit": "Belépés",
+      "forgot_password": "Elfelejtetted?",
+      "or_social": "Vagy lépj be tetszőlegesen",
+      "no_account": "Még nincs fiókod?",
+      "register_now": "Regisztrálj most",
+      "branding": {
+        "tagline": "Live Transparency Hub",
+        "headline": "A jövő <span class=\"text-blue-500\">átlátható</span>.<br>A jelen <span class=\"text-hungary-green\">közös</span>.",
+        "subline": "Kövesd nyomon politikusaidat, kérd számon az ígéreteket, és légy része Magyarország legnagyobb politikai közösségének.",
+        "stat_transparency": "Átláthatóság",
+        "stat_monitoring": "Élő Monitoring"
+      }
+    },
+    "register": {
+      "title": "Regisztráció",
+      "submit": "Fiók Létrehozása",
+      "email": "Email Cím",
+      "has_account": "Van már fiókod?",
+      "login_here": "Lépj be itt",
+      "password_hint": "Minimum 8 karakter, tartalmazzon számot és nagybetűt.",
+      "first_name": "Keresztnév",
+      "last_name": "Vezetéknév",
+      "security": "Biztonság",
+      "branding": {
+        "tagline": "Közösségi Fókusz",
+        "headline": "Légy Te is<br><span class=\"text-hungary-red\">Válaszadó</span>.",
+        "benefit1_title": "Szólj bele",
+        "benefit1_desc": "Értékeld a képviselőid ígéreteit és munkáját.",
+        "benefit2_title": "Közösségi Moderáció",
+        "benefit2_desc": "Segíts fenntartani a platform tisztaságát és hitelességét.",
+        "benefit3_title": "Értesülj elsőként",
+        "benefit3_desc": "Kapj azonnali jelzést a követeid legfontosabb lépéseiről."
+      }
+    }
+  },
+  "parties": {
+    "title": "Politikai Pártok",
+    "founded": "Alapítva",
+    "members": "Tagok",
+    "view_details": "Részletek megtekintése",
+    "list": {
+      "title": "Pártok",
+      "view_details": "Részletek",
+      "members": "Tag",
+      "founded_prefix": "Alapítva"
+    }
+  },
+  "politicians": {
+    "list": {
+      "title": "Politikusok",
+      "independent": "Független"
+    }
+  },
+  "social": {
+    "followers": "Követők",
+    "score": "Pontszám"
+  },
+  "navbar": {
+    "politicians": "Politikusok",
+    "parties": "Pártok",
+    "login": "Belépés",
+    "register": "Regisztráció",
+    "leaderboard": "Rangsorok",
+    "news": "Hírek",
+    "posts": "Posztok",
+    "simulations": "Szimulációk",
+    "moderator": "Moderáció",
+    "admin": "Adminisztráció",
+    "office": "Irodám",
+    "logout": "Kijelentkezés",
+    "search_placeholder": "Keresés...",
+    "manage_profile": "Profilom Kezelése"
+  },
+  "promises": {
+    "status": {
+      "pending": "Függőben",
+      "completed": "Teljesítve",
+      "failed": "Meghiúsult",
+      "active": "Aktív",
+      "kept": "Betartva",
+      "broken": "Megszegve",
+      "partial": "Részben teljesítve"
+    }
+  },
+  "news": {
+    "list": {
+      "title": "Hírek",
+      "subtitle": "Hiteles tájékoztatás a magyar közélet legfontosabb eseményeiről.",
+      "readMore": "Tovább a cikkre",
+      "empty": "Még nincsenek hírek a platformon."
+    },
+    "detail": {
+      "back": "Vissza a hírekhez",
+      "comments": "Hozzászólások"
+    }
+  },
+  "posts": {
+    "title": "Közösségi Posztok",
+    "subtitle": "Ossza meg gondolatait és lépjen interakcióba másokkal.",
+    "new": "Új Bejegyzés",
+    "new_title": "Új bejegyzés megosztása",
+    "share": "Megosztás",
+    "empty": "Még nincsenek közösségi posztok.",
+    "comments": "Hozzászólások",
+    "delete": "Post Törlése",
+    "delete_confirm": "Biztosan törölni szeretné ezt a bejegyzést?",
+    "delete_success": "Bejegyzés törölve."
+  },
+  "opinions": {
+    "title": "Közösségi Posztok",
+    "subtitle": "Ossza meg gondolatait és lépjen interakcióba másokkal.",
+    "new": "Új Bejegyzés",
+    "new_title": "Új bejegyzés megosztása",
+    "share": "Megosztás",
+    "empty": "Még nincsenek közösségi posztok.",
+    "comments": "Hozzászólások",
+    "delete": "Post Törlése",
+    "delete_confirm": "Biztosan törölni szeretné ezt a bejegyzést?",
+    "delete_success": "Bejegyzés törölve."
+  },
+  "moderator": {
+    "dashboard": {
+      "title": "Moderátori Vezérlőpult",
+      "subtitle": "Adminisztratív műveletek, moderáció és rendszertevékenységek kezelése.",
+      "votes": "Aktív Moderátor Szavazások",
+      "no_votes": "Nincs folyamatban lévő eltávolítási szavazás.",
+      "insufficient_participation": "Nincs meg a kellő létszám a szavazás lezárásához.",
+      "roles": "Felhasználói Szerepkörök",
+      "audit": "Audit Napló",
+      "link_politician": "Politikus Összekapcsolása",
+      "search_users": "Felhasználók keresése...",
+      "link_success": "Sikeres összekapcsolás."
+    },
+    "list": {
+      "title": "A Platform Moderátorai",
+      "description": "A közösség által delegált és felügyelt moderátorok listája. A moderátorok felelősek a párbeszéd tisztaságáért.",
+      "initiate_removal": "Eltávolítás Kezdeményezése",
+      "voted_already": "Ebben a hónapban már kezdeményezett szavazást.",
+      "success": "A szavazás sikeresen elindult."
+    }
+  },
+  "settings": {
+    "title": "Fiókbeállítások",
+    "subtitle": "Profil és beállítások kezelése",
+    "profile_section": "Profil Információk",
+    "first_name": "Keresztnév",
+    "last_name": "Vezetéknév",
+    "preferences_section": "Beállítások",
+    "language_label": "Nyelvi beállítás",
+    "password_section": "Jelszó Módosítása",
+    "old_password": "Régi jelszó",
+    "new_password": "Új jelszó",
+    "confirm_password": "Új jelszó megerősítése",
+    "change_password_button": "Jelszó frissítése",
+    "password_success": "Jelszó sikeresen módosítva.",
+    "password_mismatch": "A megadott jelszavak nem egyeznek.",
+    "delete_account": "Fiók törlése",
+    "save": "Mentés",
+    "save_success": "Beállítások sikeresen elmentve.",
+    "delete_confirm": "Biztosan törölni szeretné a fiókját? Ez a művelet visszavonhatatlan.",
+    "email": {
+      "title": "Email Értesítések",
+      "newsletter": "Hírlevél feliratkozás",
+      "promise_updates": "Ígéret frissítések",
+      "moderation_alerts": "Moderátori riasztások",
+      "save_button": "Mentés",
+      "success": "Értesítési beállítások mentve"
+    }
+  },
+  "admin": {
+    "politicians": {
+      "title": "Politikusok Kezelése",
+      "add": "Új Politikus Hozzáadása",
+      "edit": "Politikus Szerkesztése",
+      "delete": "Politikus Törlése",
+      "save": "Mentés",
+      "cancel": "Mégse"
+    },
+    "content": {
+      "title": "Tartalom Kezelése",
+      "news": "Hírek Kezelése",
+      "posts": "Posztok Kezelése",
+      "delete_confirm": "Biztosan törölni szeretné ezt a tartalmat?"
+    }
+  }
+}

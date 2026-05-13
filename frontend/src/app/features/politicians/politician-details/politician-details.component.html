@@ -1,0 +1,266 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div *ngIf="loading()" class="animate-pulse">
+        <div class="h-64 bg-slate-100 dark:bg-surface-800 rounded-3xl mb-8"></div>
+        <div class="h-10 bg-slate-100 dark:bg-surface-800 rounded w-1/3 mb-4"></div>
+        <div class="h-4 bg-slate-100 dark:bg-surface-800 rounded w-2/3 mb-12"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="h-32 bg-slate-100 dark:bg-surface-800 rounded-2xl"></div>
+            <div class="h-32 bg-slate-100 dark:bg-surface-800 rounded-2xl"></div>
+            <div class="h-32 bg-slate-100 dark:bg-surface-800 rounded-2xl"></div>
+        </div>
+    </div>
+
+    <div *ngIf="!loading() && politician() as pol" class="space-y-12">
+        <!-- Hero Header Profile -->
+        <div class="relative">
+            <!-- Background Header -->
+            <div
+                class="h-64 rounded-t-[2.5rem] bg-gradient-to-br from-slate-200 to-slate-300 dark:from-surface-800 dark:to-surface-900 overflow-hidden relative shadow-inner">
+                <div class="absolute inset-0 opacity-30" [ngStyle]="{'background-color': pol.party?.color_hex}"></div>
+                <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black/20 to-transparent"></div>
+            </div>
+
+            <!-- Profile Info Bar -->
+            <div class="relative -mt-24 px-8 pb-8 flex flex-col md:flex-row items-end gap-8">
+                <!-- Avatar -->
+                <div class="relative group">
+                    <div
+                        class="absolute -inset-2 bg-white dark:bg-surface-950 rounded-[2rem] blur opacity-50 group-hover:opacity-75 transition duration-500">
+                    </div>
+                    <div
+                        class="relative h-48 w-48 rounded-[2rem] border-8 border-white dark:border-surface-950 shadow-2xl overflow-hidden bg-slate-100 dark:bg-surface-800">
+                        <img *ngIf="pol.photo_url" [src]="pol.photo_url" [alt]="pol.name"
+                            class="w-full h-full object-cover">
+                        <div *ngIf="!pol.photo_url"
+                            class="w-full h-full flex items-center justify-center text-6xl text-slate-300 dark:text-slate-600 font-black">
+                            {{ pol.name.charAt(0) }}
+                        </div>
+                    </div>
+                    <div *ngIf="pol.verified_user_id"
+                        class="absolute -bottom-2 -right-2 bg-blue-600 text-white p-2.5 rounded-2xl border-4 border-white dark:border-surface-950 shadow-xl"
+                        title="Hitelesített Politikus">
+                        <i class="pi pi-verified text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- Identity & Basic Stats -->
+                <div class="flex-1 flex flex-col md:flex-row justify-between items-start md:items-end gap-6 w-full">
+                    <div>
+                        <h1
+                            class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tighter mb-2">
+                            {{ pol.name }}
+                        </h1>
+                        <div class="flex items-center gap-3">
+                            <span *ngIf="pol.affiliation_type === 'PARTY_MEMBER' && pol.party"
+                                class="bg-blue-600 text-white px-4 py-1 rounded-xl text-xs font-black uppercase tracking-widest shadow-lg shadow-blue-500/20">
+                                {{ pol.party.name_hu }}
+                            </span>
+                            <span *ngIf="pol.affiliation_type === 'INDEPENDENT'"
+                                class="bg-slate-200 dark:bg-surface-800 text-slate-600 dark:text-slate-400 px-4 py-1 rounded-xl text-xs font-black uppercase tracking-widest border border-slate-300 dark:border-slate-700">
+                                Független
+                            </span>
+                            <span
+                                class="text-slate-500 dark:text-slate-400 text-sm font-bold flex items-center gap-1.5 ml-2">
+                                <i class="pi pi-map-marker text-blue-500"></i> Magyarország
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 w-full md:w-auto">
+                        <button
+                            class="btn-primary px-8 py-3.5 flex-1 md:flex-none shadow-blue-600/30 disabled:opacity-50"
+                            [disabled]="!isLoggedIn()" (click)="toggleFollow()">
+                            <i class="pi pr-2" [ngClass]="isFollowing() ? 'pi-user-minus' : 'pi-user-plus'"></i>
+                            {{ (isFollowing() ? 'social.unfollow' : 'social.follow') | translate }}
+                        </button>
+                        <div
+                            class="flex bg-white dark:bg-surface-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm overflow-hidden p-1">
+                            <button
+                                class="px-4 py-2 hover:bg-slate-100 dark:hover:bg-surface-700 text-slate-600 dark:text-slate-300 rounded-lg transition-colors border-r border-slate-100 dark:border-slate-700 disabled:opacity-50"
+                                [disabled]="!isLoggedIn()" (click)="handleReact('LIKE')"
+                                [ngClass]="{'bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400': myReaction() === 'LIKE'}">
+                                <i class="pi pi-thumbs-up mr-2"
+                                    [ngClass]="myReaction() === 'LIKE' ? 'text-green-600' : 'text-green-500'"></i>
+                                <span class="font-bold text-xs">{{ pol.like_count | number }}</span>
+                            </button>
+                            <button
+                                class="px-4 py-2 hover:bg-slate-100 dark:hover:bg-surface-700 text-slate-600 dark:text-slate-300 rounded-lg transition-colors disabled:opacity-50"
+                                [disabled]="!isLoggedIn()" (click)="handleReact('DISLIKE')"
+                                [ngClass]="{'bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400': myReaction() === 'DISLIKE'}">
+                                <i class="pi pi-thumbs-down mr-2"
+                                    [ngClass]="myReaction() === 'DISLIKE' ? 'text-red-600' : 'text-red-500'"></i>
+                                <span class="font-bold text-xs">{{ pol.dislike_count | number }}</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Details Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <!-- Left Column: Stats & Info -->
+            <div class="lg:col-span-1 space-y-8">
+                <!-- Popularity Card -->
+                <div class="card-premium p-8 overflow-hidden relative group">
+                    <div
+                        class="absolute -right-12 -top-12 w-32 h-32 bg-blue-600/5 rounded-full blur-3xl group-hover:bg-blue-600/10 transition-colors">
+                    </div>
+                    <h3
+                        class="text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-6 flex items-center gap-2">
+                        <i class="pi pi-chart-bar text-blue-500"></i> Népszerűség
+                    </h3>
+                    <div class="flex items-baseline gap-2 mb-2">
+                        <span class="text-6xl font-black text-slate-900 dark:text-white tracking-tighter">
+                            {{ pol.popularity_score | number:'1.0-1' }}
+                        </span>
+                        <span class="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">/ 100</span>
+                    </div>
+                    <div class="h-2 w-full bg-slate-100 dark:bg-surface-800 rounded-full overflow-hidden mb-6">
+                        <div class="h-full bg-blue-600 rounded-full" [style.width]="pol.popularity_score + '%'"></div>
+                    </div>
+                    <div class="flex items-center gap-2 text-xs font-bold text-green-500">
+                        <i class="pi pi-arrow-up-right"></i>
+                        <span>Frissítve egy órája</span>
+                    </div>
+                </div>
+
+                <!-- Summary Stats -->
+                <div class="card-premium p-6 text-center group">
+                    <div
+                        class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2 flex items-center justify-center gap-1.5">
+                        <i class="pi pi-users text-blue-500 group-hover:scale-110 transition-transform"></i>
+                        {{ 'social.followers' | translate }}
+                    </div>
+                    <div class="text-2xl font-black text-slate-900 dark:text-white">{{ pol.follower_count | number
+                        }}</div>
+                </div>
+                <div class="card-premium p-6 text-center">
+                    <div
+                        class="text-[10px] font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-2">
+                        Párt</div>
+                    <div class="text-lg font-bold text-blue-600 dark:text-blue-400 line-clamp-1 truncate">
+                        {{ pol.party?.abbreviation || 'N/A' }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Party Info (if applicable) -->
+            <div *ngIf="pol.party" class="card-premium p-8">
+                <h3 class="text-xs font-black uppercase tracking-widest text-slate-400 dark:text-slate-500 mb-6">
+                    Párt Információ</h3>
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-slate-50 dark:bg-surface-800 flex items-center justify-center border border-slate-100 dark:border-slate-800 overflow-hidden">
+                        <img *ngIf="pol.party.logo_url" [src]="pol.party.logo_url" class="w-full h-full object-cover">
+                        <span *ngIf="!pol.party.logo_url" class="font-black text-xs">{{ pol.party.abbreviation
+                            }}</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-sm font-bold text-slate-900 dark:text-white">{{ pol.party.name_hu
+                            }}</span>
+                        <span class="text-xs text-slate-500 font-medium">Alapítva: {{ pol.party.founded_year ||
+                            'N/A' }}</span>
+                    </div>
+                </div>
+                <button class="btn-secondary w-full py-2.5 text-xs font-bold"
+                    [routerLink]="['/parties', pol.party.slug]">
+                    Párt Profil Megtekintése
+                </button>
+            </div>
+        </div>
+
+        <!-- Right Column: Bio & Activities -->
+        <div class="lg:col-span-2 space-y-12">
+            <!-- Biography Section -->
+            <section>
+                <h2
+                    class="text-3xl font-black text-slate-900 dark:text-white tracking-tighter mb-8 flex items-center gap-3">
+                    <span class="w-2 h-8 bg-blue-600 rounded-full"></span> Életrajz
+                </h2>
+                <div class="card-premium p-10 leading-relaxed text-slate-600 dark:text-slate-300 text-lg space-y-4">
+                    <p *ngIf="translate.currentLang === 'hu' ? pol.bio_hu : pol.bio_en">
+                        {{ translate.currentLang === 'hu' ? pol.bio_hu : pol.bio_en }}
+                    </p>
+                    <p *ngIf="!(translate.currentLang === 'hu' ? pol.bio_hu : pol.bio_en)"
+                        class="italic text-slate-400">
+                        Ehhez a politikushoz még nem töltöttek fel részletes életrajzot.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Promises / Achievements Section -->
+            <section>
+                <div class="flex items-center justify-between mb-8">
+                    <h2
+                        class="text-3xl font-black text-slate-900 dark:text-white tracking-tighter flex items-center gap-3">
+                        <span class="w-2 h-8 bg-hungary-red rounded-full"></span> Ígéretek & Vállalások
+                    </h2>
+                </div>
+
+                <div class="space-y-6">
+                    <div *ngFor="let promise of promises()" class="space-y-2">
+                        <app-promise-card [promise]="promise"></app-promise-card>
+
+                        <!-- Moderator Controls -->
+                        <div *ngIf="['ADMIN', 'MODERATOR'].includes(currentUser()?.role || '')"
+                            class="flex gap-2 justify-end">
+                            <button
+                                *ngIf="promise.status === 'PENDING' || promise.status === 'FAILED' || promise.status === 'COMPLETED' || (promise.status === 'ACTIVE' && !promise.active_session)"
+                                (click)="startVote(promise.id)"
+                                class="btn-secondary py-1.5 px-4 text-xs font-bold border-blue-200 dark:border-blue-900/30 text-blue-600 dark:text-blue-400">
+                                <i class="pi pi-play mr-2"></i> Új szavazás indítása
+                            </button>
+                            <button *ngIf="promise.active_session" (click)="closeVote(promise.active_session.id)"
+                                class="btn-secondary py-1.5 px-4 text-xs font-bold border-red-200 dark:border-red-900/30 text-red-600 dark:text-red-400">
+                                <i class="pi pi-stop mr-2"></i> Szavazás lezárása (Többségi döntés)
+                            </button>
+                        </div>
+                    </div>
+
+                    <div *ngIf="promises().length === 0"
+                        class="card-premium p-12 text-center border-dashed dark:bg-surface-900/50">
+                        <div
+                            class="w-16 h-16 bg-slate-100 dark:bg-surface-800 rounded-full flex items-center justify-center mx-auto mb-4 text-slate-400">
+                            <i class="pi pi-info-circle text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-slate-900 dark:text-white">Nincs rögzített ígéret</h4>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Ehhez a politikushoz még nem
+                            rögzítettek publikus ígéreteket.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Social Activity Graph -->
+            <section>
+                <h2
+                    class="text-3xl font-black text-slate-900 dark:text-white tracking-tighter mb-8 flex items-center gap-3">
+                    <span class="w-2 h-8 bg-premium-gold rounded-full"></span> Aktivitási Idővonal
+                </h2>
+                <div class="card-premium p-10 bg-white dark:bg-surface-900/50">
+                    <app-popularity-trend [history]="snapshots()"></app-popularity-trend>
+                </div>
+            </section>
+
+            <!-- Comments Section -->
+            <section class="mt-20 border-t border-slate-100 dark:border-slate-800 pt-16">
+                <app-comment-section targetType="POLITICIAN" [targetId]="pol.id"></app-comment-section>
+            </section>
+        </div>
+    </div>
+
+    <!-- Resource Not Found State -->
+    <div *ngIf="!loading() && !politician()" class="py-24 text-center card-premium glass">
+        <div class="w-24 h-24 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i class="pi pi-search text-4xl"></i>
+        </div>
+        <h1 class="text-4xl font-black text-slate-900 dark:text-white mb-4">Politikus nem található</h1>
+        <p class="text-slate-500 dark:text-slate-400 mb-10 max-w-md mx-auto">
+            Sajnáljuk, de az Ön által keresett politikus profilja nem található az adatbázisunkban, vagy el lett
+            távolítva.
+        </p>
+        <a routerLink="/politicians" class="btn-primary inline-flex">
+            Vissza a listához
+        </a>
+    </div>
+</div>

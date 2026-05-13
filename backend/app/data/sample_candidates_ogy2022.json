@@ -1,0 +1,6 @@
+[
+  { "name": "Kocsis Máté", "party_name": "Fidesz-KDNP", "party_color": "#FF8300", "constituency_id": "OEVK-006-UUID-PLACEHOLDER", "ballot_type": "CONSTITUENCY" },
+  { "name": "Jámbor András", "party_name": "Mindenki Magyarországa Néppárt (Ellenzéki Összefogás)", "party_color": "#00A1DE", "constituency_id": "OEVK-006-UUID-PLACEHOLDER", "ballot_type": "CONSTITUENCY" },
+  { "name": "Csárdi Antal", "party_name": "LMP (Ellenzéki Összefogás)", "party_color": "#78BE20", "constituency_id": "OEVK-001-UUID-PLACEHOLDER", "ballot_type": "CONSTITUENCY" },
+  { "name": "Böröcz László", "party_name": "Fidesz-KDNP", "party_color": "#FF8300", "constituency_id": "OEVK-001-UUID-PLACEHOLDER", "ballot_type": "CONSTITUENCY" }
+]

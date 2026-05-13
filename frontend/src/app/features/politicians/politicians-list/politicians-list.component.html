@@ -1,0 +1,155 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <!-- Header Section -->
+    <div class="relative mb-12">
+        <div class="absolute -left-4 top-0 bottom-0 w-1 bg-blue-600 rounded-full"></div>
+        <h1 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-none mb-4">
+            {{ 'politicians.list.title' | translate }}
+        </h1>
+        <p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl">
+            Kövesse figyelemmel a magyar közélet szereplőit, hitelességi mutatóikat és vállalt ígéreteiket egy helyen.
+        </p>
+    </div>
+
+    <!-- Working Filters & Sort -->
+    <div
+        class="glass p-6 rounded-3xl mb-12 flex flex-col md:flex-row gap-6 items-center justify-between shadow-sm border-slate-200/50 dark:border-slate-700/50">
+        <div class="flex flex-wrap gap-4 w-full md:w-auto">
+            <!-- Search -->
+            <div class="relative w-full md:w-64">
+                <i class="pi pi-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                <input type="text" [value]="searchQuery()" (input)="onSearch($event)"
+                    class="w-full pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-surface-800 border-none focus:ring-2 focus:ring-blue-500 rounded-2xl transition-all text-sm outline-none"
+                    placeholder="Név keresése...">
+            </div>
+
+            <!-- Party Filter -->
+            <select [ngModel]="partyId()" (ngModelChange)="partyId.set($event); onFilterChange()"
+                class="pl-4 pr-10 py-2.5 bg-slate-100 dark:bg-surface-800 border-none focus:ring-2 focus:ring-blue-500 rounded-2xl text-sm outline-none appearance-none cursor-pointer">
+                <option value="">Összes párt</option>
+                <option *ngFor="let party of parties()" [value]="party.id">{{ party.name_hu }}</option>
+            </select>
+
+            <!-- Sort -->
+            <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event); onFilterChange()"
+                class="pl-4 pr-10 py-2.5 bg-slate-100 dark:bg-surface-800 border-none focus:ring-2 focus:ring-blue-500 rounded-2xl text-sm outline-none appearance-none cursor-pointer">
+                <option value="popularity_desc">Népszerűség (csökkenő)</option>
+                <option value="popularity_asc">Népszerűség (növekvő)</option>
+                <option value="name_asc">Név (A-Z)</option>
+                <option value="name_desc">Név (Z-A)</option>
+                <option value="followers_desc">Legtöbb követő</option>
+            </select>
+        </div>
+
+        <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">
+            {{ politicians().length }} találat
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div *ngIf="loading()" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <div *ngFor="let i of [1,2,3,4,5,6,7,8]" class="card-premium p-6 animate-pulse">
+            <div class="h-28 w-28 bg-slate-100 dark:bg-surface-800 rounded-full mx-auto mb-6"></div>
+            <div class="h-6 bg-slate-100 dark:bg-surface-800 rounded w-3/4 mx-auto mb-3"></div>
+            <div class="h-4 bg-slate-100 dark:bg-surface-800 rounded w-1/2 mx-auto"></div>
+            <div class="mt-8 border-t border-slate-50 dark:border-slate-800 pt-6 flex justify-around">
+                <div class="h-10 w-16 bg-slate-100 dark:bg-surface-800 rounded-lg"></div>
+                <div class="h-10 w-16 bg-slate-100 dark:bg-surface-800 rounded-lg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ad Banner Injection -->
+    <app-ad-banner [position]="'HEADER'"></app-ad-banner>
+
+    <!-- Data Grid -->
+    <div *ngIf="!loading()" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        <div *ngFor="let pol of politicians()"
+            class="group card-premium flex flex-col cursor-pointer overflow-hidden relative">
+
+            <!-- Dynamic Accent Border - National Colors / Party Color -->
+            <div class="absolute top-0 left-0 right-0 h-1"
+                [ngStyle]="{'background-color': pol.party?.color_hex || '#3b82f6'}"></div>
+
+            <!-- Card Content -->
+            <div class="p-8 flex flex-col items-center flex-1">
+                <!-- Avatar with Premium Ring -->
+                <div class="relative mb-6">
+                    <div
+                        class="absolute inset-0 bg-blue-500/10 rounded-full scale-110 blur-sm group-hover:scale-125 transition-transform duration-500">
+                    </div>
+                    <div
+                        class="relative h-28 w-28 rounded-full border-4 border-white dark:border-surface-800 shadow-xl overflow-hidden bg-slate-50 dark:bg-surface-800">
+                        <img *ngIf="pol.photo_url" [src]="pol.photo_url" [alt]="pol.name"
+                            class="h-full w-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div *ngIf="!pol.photo_url"
+                            class="h-full w-full flex items-center justify-center text-4xl text-slate-300 dark:text-slate-600 font-black">
+                            {{ pol.name.charAt(0) }}
+                        </div>
+                    </div>
+                    <!-- Verified Badge -->
+                    <div *ngIf="pol.verified_user_id"
+                        class="absolute -bottom-1 -right-1 bg-blue-600 text-white p-1.5 rounded-full border-2 border-white dark:border-surface-800 shadow-lg shadow-blue-500/30"
+                        title="Verified Politician">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                                clip-rule="evenodd"></path>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="text-center w-full">
+                    <h2 [routerLink]="['/politicians', pol.slug]"
+                        class="text-xl font-black text-slate-900 dark:text-white mb-1 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors cursor-pointer">
+                        {{ pol.name }}
+                    </h2>
+
+                    <div class="flex items-center justify-center gap-2 mb-6">
+                        <span *ngIf="pol.affiliation_type === 'PARTY_MEMBER' && pol.party"
+                            class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-slate-100 dark:bg-surface-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                            {{ pol.party.name_hu }}
+                        </span>
+                        <span *ngIf="pol.affiliation_type === 'INDEPENDENT'"
+                            class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded bg-slate-100 dark:bg-surface-800 text-slate-500 dark:text-slate-500">
+                            {{ 'politicians.list.independent' | translate }}
+                        </span>
+                    </div>
+
+                    <!-- Micro Stats Grid -->
+                    <div class="grid grid-cols-2 gap-4 w-full">
+                        <div
+                            class="bg-slate-50 dark:bg-surface-800/50 rounded-2xl p-3 border border-slate-100 dark:border-slate-800/50">
+                            <div
+                                class="text-[10px] text-slate-400 dark:text-slate-500 uppercase font-black mb-1 leading-none tracking-tighter">
+                                {{ 'social.followers' | translate }}
+                            </div>
+                            <div class="text-base font-black text-slate-800 dark:text-slate-200">
+                                {{ pol.follower_count | number }}
+                            </div>
+                        </div>
+                        <div
+                            class="bg-blue-50/50 dark:bg-blue-900/10 rounded-2xl p-3 border border-blue-100/50 dark:border-blue-900/20">
+                            <div
+                                class="text-[10px] text-blue-500 dark:text-blue-400 uppercase font-black mb-1 leading-none tracking-tighter">
+                                {{ 'social.score' | translate }}
+                            </div>
+                            <div class="text-base font-black text-blue-700 dark:text-blue-400">
+                                {{ pol.popularity_score | number:'1.0-1' }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Action Area -->
+            <div
+                class="px-6 py-4 bg-slate-50/50 dark:bg-surface-800/30 border-t border-slate-100 dark:border-slate-800 group-hover:bg-blue-600 transition-colors duration-300">
+                <button [routerLink]="['/politicians', pol.slug]"
+                    class="w-full text-sm font-bold text-blue-600 dark:text-blue-400 group-hover:text-white flex items-center justify-center gap-2">
+                    {{ 'parties.list.view_details' | translate }}
+                    <i class="pi pi-arrow-right text-xs group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

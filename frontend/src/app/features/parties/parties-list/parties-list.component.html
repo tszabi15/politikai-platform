@@ -1,0 +1,116 @@
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <!-- Header Section -->
+  <div class="relative mb-12">
+    <div class="absolute -left-4 top-0 bottom-0 w-1 bg-hungary-green rounded-full"></div>
+    <h1 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-none mb-4">
+      {{ 'parties.list.title' | translate }}
+    </h1>
+    <p class="text-slate-500 dark:text-slate-400 text-lg max-w-2xl">
+      Ismerje meg a magyarországi politikai pártokat, alapításuk évét és aktuális programjaikat.
+    </p>
+  </div>
+
+  <!-- Working Sort -->
+  <div
+    class="glass p-6 rounded-3xl mb-12 flex flex-col md:flex-row gap-6 items-center justify-between shadow-sm border-slate-200/50 dark:border-slate-700/50">
+    <div class="flex flex-wrap gap-4 w-full md:w-auto">
+      <!-- Search -->
+      <div class="relative w-full md:w-64">
+        <i class="pi pi-search absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+        <input type="text" [value]="searchQuery()" (input)="onSearch($event)"
+          class="w-full pl-10 pr-4 py-2.5 bg-slate-100 dark:bg-surface-800 border-none focus:ring-2 focus:ring-blue-500 rounded-2xl transition-all text-sm outline-none"
+          placeholder="Párt keresése...">
+      </div>
+
+      <!-- Sort -->
+      <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event); onSortChange()"
+        class="pl-4 pr-10 py-2.5 bg-slate-100 dark:bg-surface-800 border-none focus:ring-2 focus:ring-blue-500 rounded-2xl text-sm outline-none appearance-none cursor-pointer">
+        <option value="name_asc">Név (A-Z)</option>
+        <option value="name_desc">Név (Z-A)</option>
+        <option value="founded_asc">Alapítás éve (legrégebbi)</option>
+        <option value="founded_desc">Alapítás éve (legújabb)</option>
+      </select>
+    </div>
+
+    <div class="text-xs font-bold text-slate-400 uppercase tracking-widest">
+      {{ parties().length }} párt
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div *ngFor="let i of [1,2,3,4,5,6]" class="card-premium p-8 animate-pulse">
+      <div class="flex items-center gap-6 mb-6">
+        <div class="h-16 w-16 bg-slate-100 dark:bg-surface-800 rounded-2xl"></div>
+        <div class="flex-1 space-y-3">
+          <div class="h-6 bg-slate-100 dark:bg-surface-800 rounded w-3/4"></div>
+          <div class="h-4 bg-slate-100 dark:bg-surface-800 rounded w-1/4"></div>
+        </div>
+      </div>
+      <div class="space-y-2 mb-8">
+        <div class="h-4 bg-slate-100 dark:bg-surface-800 rounded w-full"></div>
+        <div class="h-4 bg-slate-100 dark:bg-surface-800 rounded w-full"></div>
+        <div class="h-4 bg-slate-100 dark:bg-surface-800 rounded w-2/3"></div>
+      </div>
+      <div class="h-10 bg-slate-100 dark:bg-surface-800 rounded-xl w-full"></div>
+    </div>
+  </div>
+
+  <!-- Data Grid -->
+  <div *ngIf="!loading()" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div *ngFor="let party of parties()"
+      class="group card-premium flex flex-col p-8 cursor-pointer relative overflow-hidden">
+
+      <!-- Top Accent Bar -->
+      <div class="absolute top-0 left-0 right-0 h-1" [ngStyle]="{'background-color': party.color_hex || '#3b82f6'}">
+      </div>
+
+      <div class="flex items-start gap-6 mb-6">
+        <div
+          class="w-16 h-16 rounded-2xl bg-slate-50 dark:bg-surface-800 flex flex-shrink-0 items-center justify-center border border-slate-100 dark:border-slate-800 overflow-hidden shadow-inner group-hover:scale-110 transition-transform duration-500">
+          <img *ngIf="party.logo_url" [src]="party.logo_url" [alt]="party.abbreviation"
+            class="w-full h-full object-cover">
+          <span *ngIf="!party.logo_url" class="text-xl font-black text-slate-400 uppercase tracking-tighter">{{
+            party.abbreviation }}</span>
+        </div>
+        <div>
+          <h2
+            class="text-2xl font-black text-slate-900 dark:text-white leading-tight group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-1">
+            {{ party.name_hu }}
+          </h2>
+          <span
+            class="inline-flex items-center rounded-lg bg-blue-50 dark:bg-blue-900/20 px-3 py-1 text-xs font-black text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/30">
+            {{ party.abbreviation }}
+          </span>
+        </div>
+      </div>
+
+      <p class="text-slate-500 dark:text-slate-400 line-clamp-4 leading-relaxed mb-8 flex-grow">
+        {{ translate.currentLang === 'en' ? (party.description_en || party.description_hu) : party.description_hu }}
+      </p>
+
+      <div class="pt-6 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <div class="flex gap-4">
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase font-black text-slate-400 dark:text-slate-500 tracking-widest">{{
+              'parties.list.founded_prefix' | translate }}</span>
+            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ party.founded_year || 'N/A' }}</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-[10px] uppercase font-black text-slate-400 dark:text-slate-500 tracking-widest">{{
+              'parties.list.members' | translate }}</span>
+            <span class="text-sm font-bold text-slate-700 dark:text-slate-300">{{ party.member_count || 0 }}</span>
+          </div>
+        </div>
+        <button class="btn-primary py-2 px-6 text-sm" [routerLink]="['/parties', party.slug]">
+          {{ 'parties.list.view_details' | translate }}
+        </button>
+      </div>
+
+      <!-- Hover Glow Effect -->
+      <div
+        class="absolute -bottom-24 -right-24 w-48 h-48 bg-blue-500/5 rounded-full blur-3xl group-hover:bg-blue-500/10 transition-colors duration-500">
+      </div>
+    </div>
+  </div>
+</div>
